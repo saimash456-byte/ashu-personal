@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10091f">
+<title>For My Beautiful Wife — A New Year Surprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--night:#10091f;--plum:#21102f;--pink:#ff6ab5;--rose:#ff9acb;--gold:#f8cf83;--lav:#c6a4ff;--paper:#f8dfcf;--ink:#48253b;--line:rgba(255,185,222,.27);--glass:rgba(37,15,54,.72);--shadow:0 20px 70px #05020d99}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#fff7fb;background:radial-gradient(ellipse at 50% -15%,#49245f 0,#1b1031 40%,#0b0818 100%);font-family:Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 9px 2px #eacbff;animation:twinkle 3s ease-in-out infinite alternate}
+.petal{position:fixed;top:-30px;z-index:5;pointer-events:none;color:#ff8abb;font-size:18px;opacity:.8;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:0}}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+@keyframes pulse{50%{transform:scale(1.07);filter:brightness(1.35)}}
+@keyframes glow{50%{box-shadow:0 0 34px #ff65b899,0 0 80px #b47aff44}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes doorOpenL{to{transform:perspective(900px) rotateY(-105deg)}}
+@keyframes doorOpenR{to{transform:perspective(900px) rotateY(105deg)}}
+@keyframes flicker{50%{opacity:.7;transform:scale(.94)}}
+@keyframes fireworks{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
+main,.topbar{position:relative;z-index:1}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,48px);border-bottom:1px solid #ffffff12;background:#10091f66;backdrop-filter:blur(12px)}
+.brand{font-family:"Great Vibes",cursive;font-size:28px;color:#ffd5e9}
+.top-actions{display:flex;gap:9px}
+.mini-btn,.btn{border:1px solid #ff9acb66;color:white;background:linear-gradient(135deg,#8e2868,#4a205e);border-radius:999px;padding:11px 18px;box-shadow:0 0 20px #ff4ca833;transition:.25s}
+.mini-btn{padding:8px 13px;font-size:12px}
+.btn:hover,.mini-btn:hover{transform:translateY(-2px);filter:brightness(1.2)}
+.btn.gold{background:linear-gradient(135deg,#9c5b42,#5b2b58);border-color:#f8cf83aa}
+.btn.ghost{background:#ffffff0b;border-color:#ffffff38}
+.screen{display:none;min-height:calc(100vh - 62px);padding:clamp(28px,5vw,64px) 18px 70px;align-items:center;justify-content:center;animation:rise .7s ease both}
+.screen.active{display:flex}
+.wrap{width:min(100%,920px);margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:11px;color:#e8b6e0;text-align:center}
+.script{font-family:"Great Vibes",cursive}
+.serif{font-family:"Cormorant Garamond",serif}
+.heading{text-align:center;font:600 clamp(34px,6vw,58px)/1.05 "Cormorant Garamond",serif;margin:8px 0 14px}
+.sub{text-align:center;color:#e4cfe8;line-height:1.7;max-width:650px;margin:0 auto 28px}
+.glass{background:linear-gradient(145deg,#ffffff13,#ffffff05);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow),inset 0 1px #ffffff18;backdrop-filter:blur(15px)}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.hidden{display:none!important}
+.door-stage{width:min(100%,650px);text-align:center}
+.garden{position:relative;padding:38px 20px 26px;border-radius:32px;background:radial-gradient(ellipse at 50% 70%,#6d2a5c88,#17102d 65%);border:1px solid #ffb2df44;overflow:hidden;box-shadow:0 0 80px #b449a033}
+.moon{position:absolute;right:9%;top:9%;width:65px;height:65px;border-radius:50%;background:#ffe5c3;box-shadow:0 0 35px #ffd4a9;opacity:.9}
+.door-frame{position:relative;width:min(310px,76vw);height:365px;margin:20px auto 18px;padding:11px;border:7px solid #9b5b77;border-radius:150px 150px 8px 8px;background:linear-gradient(90deg,#3d1832,#8c4161,#35152f);box-shadow:0 0 25px #ff83c777,inset 0 0 25px #160718}
+.doors{position:absolute;inset:11px;display:flex;overflow:hidden;border:3px solid #d08a9d;border-radius:135px 135px 4px 4px;background:#34172d;perspective:900px}
+.door-leaf{position:relative;flex:1;background:repeating-linear-gradient(90deg,#5b263c 0 12px,#6e3049 13px 16px,#4c2037 17px 25px);border:2px solid #b66d86;display:grid;place-items:center;transform-origin:left center;transition:transform 1.7s cubic-bezier(.7,0,.2,1);box-shadow:inset 0 0 30px #160817}
+.door-leaf.right{transform-origin:right center}
+.door-leaf:after{content:"";position:absolute;inset:12px;border:1px solid #d89aac;border-radius:110px 110px 3px 3px}
+.door-copy{position:absolute;z-index:2;text-align:center;width:90%;font:36px/1.1 "Great Vibes",cursive;color:#ffe5d8;text-shadow:0 0 15px #ff9e89}
+.door-knob{position:absolute;top:53%;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.left .door-knob{right:10px}
+.right .door-knob{left:10px}
+.door-frame.open .left{transform:perspective(900px) rotateY(-105deg)}
+.door-frame.open .right{transform:perspective(900px) rotateY(105deg)}
+.knock{color:#ffd8ed;margin-top:8px}
+.rose-corner{font-size:30px;letter-spacing:8px;filter:drop-shadow(0 0 8px #ff579c)}
+.card{width:min(100%,590px);padding:clamp(24px,5vw,46px);margin:auto;text-align:center}
+.crown{font-size:36px;color:var(--gold);text-shadow:0 0 15px #ffc76d}
+.vip{font:700 clamp(26px,5vw,39px) "Cormorant Garamond",serif;letter-spacing:.06em;color:#ffe0ef;margin:7px}
+.ribbon{display:inline-block;background:linear-gradient(90deg,#b33b7a,#f27ab4,#a72f75);padding:8px 34px;margin:10px 0 18px;transform:rotate(-3deg);box-shadow:0 5px 18px #0005}
+.verify-question{font:500 25px "Cormorant Garamond",serif;color:#ffe0f0}
+.verified{color:#ffe19a;font:600 25px "Cormorant Garamond",serif;margin-top:18px}
+.letter-wrap{width:min(100%,760px);perspective:1000px}
+.envelope{position:relative;background:linear-gradient(135deg,#9b4e70,#54264e);padding:34px 18px 20px;border:1px solid #ffc3d866;border-radius:12px 12px 22px 22px;box-shadow:var(--shadow);text-align:center}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#ffffff12 50%,transparent 51%);pointer-events:none}
+.seal{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#ff9dba,#a52055);border:3px solid #f6c2ce;display:grid;place-items:center;margin:-58px auto 15px;position:relative;box-shadow:0 0 20px #ff74a9}
+.letter{display:none;text-align:left;background:linear-gradient(120deg,#f9e6d4,#eac7b4);color:#4b2937;padding:clamp(24px,5vw,48px);border-radius:5px;box-shadow:0 12px 30px #120719aa;transform-origin:top;line-height:1.75;font:17px/1.7 "Cormorant Garamond",serif}
+.letter.open{display:block;animation:rise .9s ease}
+.letter h2{font:italic 34px "Great Vibes",cursive;margin:0 0 10px}
+.letter p{margin:0 0 13px}
+.letter .sign{font:italic 25px "Great Vibes",cursive;text-align:right}
+.language-card{padding:40px 20px;text-align:center;max-width:680px;margin:auto}
+.heart-orb{width:min(280px,70vw);aspect-ratio:1;margin:8px auto 25px;display:grid;place-items:center;position:relative;filter:drop-shadow(0 0 20px #f64fae)}
+.heart-orb:before{content:"♥";position:absolute;font-size:clamp(180px,35vw,260px);line-height:1;color:#f044a7;text-shadow:0 0 14px #ffb4dd,0 0 42px #f24bb7,0 0 80px #a64eff;animation:pulse 2.3s infinite}
+.heart-text{position:relative;z-index:1;font:italic 35px "Great Vibes",cursive;text-shadow:0 2px 10px #8d175c}
+.translation{font:600 25px "Cormorant Garamond",serif;color:#ffe0ef}
+.lang-name{color:#d8b6ed;font-size:13px;letter-spacing:.13em;text-transform:uppercase;margin-top:8px}
+.counter{color:#bfa6d1;font-size:12px;margin-top:18px}
+.question-card{max-width:660px;margin:auto;padding:clamp(23px,5vw,42px)}
+.progress{height:7px;background:#ffffff1c;border-radius:20px;overflow:hidden;margin:20px 0 27px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#b74793,#ff9bc9,#f6d18b);transition:width .35s}
+.q-number{color:#e9a9d3;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.q-title{font:600 clamp(26px,4vw,35px)/1.2 "Cormorant Garamond",serif;margin:15px 0 22px}
+.answer{width:100%;min-height:58px;border:1px solid #e9a1cc66;border-radius:13px;padding:15px;background:#170d29;color:white;resize:vertical}
+.answer::placeholder{color:#bba7c1}
+.answer.long{min-height:145px}
+.q-footer{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.status{font-size:13px;color:#e7c9dd;min-height:22px;margin-top:12px}
+.games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.game-card{padding:24px 18px;text-align:center;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.game-icon{font-size:43px;filter:drop-shadow(0 0 12px #ff5aab)}
+.game-card h3{font:600 25px "Cormorant Garamond",serif;margin:10px 0}
+.game-card p{color:#d5bfdd;font-size:13px;line-height:1.55}
+.game-panel{margin:22px auto 0;max-width:690px;padding:24px;text-align:center}
+.catch-area{position:relative;height:260px;overflow:hidden;border:1px solid #ff9bcb55;border-radius:18px;background:radial-gradient(ellipse,#57245c,#170d29)}
+.catch-heart{position:absolute;font-size:30px;cursor:pointer;animation:fall 3.5s linear forwards}
+.quiz-option{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid #ff9acb55;border-radius:12px;background:#ffffff0c;color:white;text-align:left}
+.meter{height:20px;background:#ffffff19;border-radius:30px;overflow:hidden;margin:20px 0}
+.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b74dce,#ff62b0,#ffd47c);transition:width 1.8s;border-radius:30px}
+.ending{text-align:center;position:relative;overflow:hidden}
+.ending-moon{width:105px;height:105px;border-radius:50%;background:#ffe5c2;box-shadow:0 0 55px #ffd6a4;margin:0 auto 28px}
+.firework{position:absolute;width:10px;height:10px;border:2px dotted #ffd68d;border-radius:50%;animation:fireworks 1.5s ease-out infinite}
+.ending-quote{font:italic clamp(32px,6vw,56px)/1.15 "Great Vibes",cursive;color:#ffe1ef;text-shadow:0 0 20px #ff6db5;max-width:760px;margin:20px auto}
+.ending p{color:#e8d2e8;line-height:1.8}
+.toast{position:fixed;z-index:20;bottom:18px;left:50%;transform:translateX(-50%);background:#291336;border:1px solid #ff9acb88;border-radius:14px;padding:12px 18px;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+.footer-note{text-align:center;color:#a88eaf;font-size:11px;margin-top:24px}
+@media(max-width:720px){.games-grid{grid-template-columns:1fr}.game-card{min-height:200px}.door-frame{height:330px}.topbar{padding:12px 14px}.brand{font-size:24px}.screen{padding-top:30px}.q-footer{flex-direction:row}.letter{font-size:16px}.moon{width:45px;height:45px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style></head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<header class="topbar">
+<div class="brand">A little world for Ashu ♥</div>
+<div class="top-actions">
+<button class="mini-btn" id="musicBtn" type="button">♫ Music: off</button>
+</div>
+</header>
+<main>
+<section class="screen active" id="doorScreen">
+<div class="door-stage">
+<div class="eyebrow">A little magic is waiting for you</div>
+<h1 class="heading">A Door to My Heart</h1>
+<div class="garden">
+<div class="moon"></div>
+<div class="rose-corner">🌹 ✨ 🌹</div>
+<div class="door-frame" id="door">
+<div class="doors">
+<div class="door-leaf left"><span class="door-knob"></span></div>
+<div class="door-leaf right"><span class="door-knob"></span></div>
+<div class="door-copy">For My<br>Beautiful<br>Wife <div>♡</div></div>
+</div>
+</div>
+<div class="knock" id="knockText">♡ Knock twice to enter. ♡</div>
+<div class="footer-note">A tiny surprise, made with love.</div>
+</div>
+<p class="sub">The most beautiful person deserves the most magical entrance.</p>
+</div>
+</section>
+
+<section class="screen" id="securityScreen">
+<div class="wrap">
+<div class="card glass">
+<div class="crown">♛</div>
+<div class="vip">BEAUTY UNLIMITED</div>
+<div class="ribbon">✦ VIP IDENTITY VERIFICATION ✦</div>
+<p class="sub">Before we let you enter this little world, we need to verify your identity.</p>
+<div class="verify-question">Are you the most beautiful and special person in my world?</div>
+<div class="actions" id="verifyActions">
+<button class="btn" id="yesBtn">YES, THAT'S ME! ♥</button>
+<button class="btn ghost" id="maybeBtn">Maybe...?</button>
+</div>
+<div id="verified" class="hidden">
+<div class="crown">✧ ✨ ✧</div>
+<div class="verified">IDENTITY VERIFIED</div>
+<h2 class="script" style="font-size:38px;color:#ffd6ea">Access Granted!</h2>
+<p>Welcome, My Princess. Your world is waiting. ♥</p>
+<button class="btn gold" id="toLetter">Continue, My Love →</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="letterScreen">
+<div class="wrap">
+<div class="eyebrow">A letter from my heart</div>
+<h1 class="heading">For You, My Love</h1>
+<div class="letter-wrap">
+<div class="envelope glass" id="envelope">
+<div class="seal">♥</div>
+<h2 class="script" style="font-size:32px">A little note for my Ras Malai</h2>
+<p style="color:#f6d9e9">There are a few things I want you to know...</p>
+<button class="btn gold" id="openLetter">Open my letter ✉</button>
+<article class="letter" id="letter">
+<h2>My Love,</h2>
+<p>As we step into a new year, I want to pause for a moment and remind you how special you are to me. Your presence brings a kind of happiness into my life that is difficult to put into words. Even an ordinary day feels warmer when I get to share a little part of it with you. A smile, a conversation, a silly moment, or even comfortable silence — somehow, everything becomes more meaningful with you.</p>
+<p>For 2027, I wish you peace in your heart, good health, success in everything you work for, and countless reasons to smile. I hope you get closer to every dream you carry, and I hope you never doubt how capable and wonderful you are. I want to see you happy, confident, growing, and achieving all the things your heart wishes for.</p>
+<p>I cannot predict what the next 365 days will bring. There may be surprises, challenges, busy days, and moments we never expected. But if I could choose the person with whom I would make memories, share silence, laugh over little things, and find comfort after a long day, I would still choose you. I would choose you in the exciting moments and in the simple ones too.</p>
+<p>And honestly, although I am excited about New Year 2027, I am even more excited about your birthday in February. New Year is special, but February has a different kind of magic, because it brings the day my favourite person came into this world. That day will always have a special place in my heart.</p>
+<p>My feelings for you are not limited to one celebration, one date, or one year. I hope I keep finding new ways to make you feel appreciated, respected, safe, and loved. Thank you for being you, my Princess, my Jaan. May this year be gentle with you and generous with happiness.</p>
+<p>Happy New Year, my beautiful wife. May we collect a thousand little memories, one lovely day at a time.</p>
+<p class="sign">With all my love, always. ♥</p>
+</article>
+</div>
+<div class="actions hidden" id="letterNext">
+<button class="btn" id="toLanguages">I have more love to show you →</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="languageScreen">
+<div class="wrap">
+<div class="eyebrow">One feeling, a hundred ways to say it</div>
+<h1 class="heading">I LOVE YOU — 100 WAYS</h1>
+<div class="language-card glass">
+<div class="heart-orb">
+<div class="heart-text" id="heartWords">I Love You</div>
+</div>
+<div class="translation" id="translation">I love you</div>
+<div class="lang-name" id="language">English</div>
+<div class="actions">
+<button class="btn ghost" id="langPrev">← Previous</button>
+<button class="btn" id="langNext">Next →</button>
+</div>
+<div class="counter" id="langCount">1 / 100</div>
+<p class="sub" style="margin:22px auto 0">Different languages, different words, but my feelings have only one meaning: <b>I LOVE YOU.</b></p>
+</div>
+<div class="actions">
+<button class="btn gold" id="toQuestions">Let's have a little conversation →</button>
+</div>
+</div>
+</section>
+
+<section class="screen" id="questionScreen">
+<div class="wrap">
+<div class="eyebrow">A little conversation between us</div>
+<h1 class="heading">Tell Me What's in Your Heart</h1>
+<div class="question-card glass">
+<div class="q-number" id="qNumber">QUESTION 1 / 7</div>
+<div class="progress"><span id="qProgress" style="width:14.285%"></span></div>
+<div class="q-title" id="qTitle"></div>
+<textarea class="answer" id="answerInput" placeholder="Type your answer here..."></textarea>
+<div class="q-footer">
+<button class="btn ghost" id="qPrev">← Previous</button>
+<button class="btn" id="qNext">Next →</button>
+</div>
+<div class="status" id="qStatus" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="gamesScreen">
+<div class="wrap">
+<div class="eyebrow">A little fun, just for us</div>
+<h1 class="heading">Our Fun Zone</h1>
+<p class="sub">Because love should come with laughter, silly challenges, and lots of hearts.</p>
+<div class="games-grid">
+<div class="game-card glass">
+<div class="game-icon">💗</div>
+<div><h3>Catch the Hearts</h3><p>Tap the falling hearts before they disappear. How many can you catch?</p></div>
+<button class="btn" id="startCatch">Play Now</button>
+</div>
+<div class="game-card glass">
+<div class="game-icon">👑</div>
+<div><h3>How Well Do You Know Me?</h3><p>A tiny quiz with cute questions. Let's see how well you know your person.</p></div>
+<button class="btn" id="startQuiz">Start Quiz</button>
+</div>
+<div class="game-card glass">
+<div class="game-icon">💞</div>
+<div><h3>Love Meter</h3><p>One tap to measure something that is already beyond measurement.</p></div>
+<button class="btn" id="startMeter">Check Now</button>
+</div>
+</div>
+<div class="game-panel glass hidden" id="catchPanel">
+<h2 class="serif">Catch the Hearts</h2>
+<p>Score: <b id="catchScore">0</b> · Time: <b id="catchTime">15</b>s</p>
+<div class="catch-area" id="catchArea"></div>
+<button class="btn" id="catchAgain">Start / Restart</button>
+</div>
+<div class="game-panel glass hidden" id="quizPanel">
+<h2 class="serif">How Well Do You Know Me?</h2>
+<div id="quizContent"></div>
+</div>
+<div class="game-panel glass hidden" id="meterPanel">
+<h2 class="serif">The Love Meter</h2>
+<div class="meter"><span id="meterFill"></span></div>
+<div class="serif" style="font-size:34px" id="meterText">Ready?</div>
+<button class="btn" id="measureLove">Measure our love ♥</button>
+</div>
+<div class="actions">
+<button class="btn gold" id="toEnding">One last little surprise →</button>
+</div>
+</div>
+</section>
+
+<section class="screen" id="endingScreen">
+<div class="wrap ending">
+<div class="ending-moon"></div>
+<div class="firework" style="top:18%;left:12%"></div>
+<div class="firework" style="top:35%;right:12%;animation-delay:.5s"></div>
+<div class="firework" style="top:55%;left:22%;animation-delay:1s"></div>
+<div class="eyebrow">A wish for every tomorrow</div>
+<div class="ending-quote">One New Year, One Thousand Memories, and One Person I Would Always Choose.</div>
+<p>My beautiful wife, you are precious to me in more ways than I can ever fully explain.<br>May you always feel loved, valued, supported, and free to become everything you dream of being.</p>
+<div class="rose-corner">🌹 ✨ 🌹 💗 🌹</div>
+<h2 class="script" style="font-size:42px;color:#ffd4e8">Happy New Year 2027, My Love.</h2>
+<p class="script" style="font-size:32px;color:#f7c9e3">Forever, with love. ♡</p>
+<div class="actions"><button class="btn gold" id="replay">↻ Replay our journey</button></div>
+</div>
+</section>
+</main>
+<div class="toast hidden" id="toast" role="status"></div>
+<script>
+/* Supabase setup: use only your PUBLIC publishable/anon key.
+   Never put a service_role key in frontend code. */
+const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const ASHU_ACCESS_CODE = "CHANGE_THIS_TO_YOUR_CONFIGURED_ACCESS_CODE";
+const supabaseReady = window.supabase && !SUPABASE_URL.includes("YOUR-PROJECT") && !SUPABASE_PUBLISHABLE_KEY.startsWith("YOUR_");
+const supabaseClient = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+
+const $ = id => document.getElementById(id);
+const screens = ["doorScreen","securityScreen","letterScreen","languageScreen","questionScreen","gamesScreen","endingScreen"];
+function showScreen(id){screens.forEach(s=>$(s).classList.toggle("active",s===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="questionScreen")renderQuestion();}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.add("hidden"),3300)}
+function makePetal(){const p=document.createElement("span");p.className="petal";p.textContent=["🌹","♥","✿","❀"][Math.floor(Math.random()*4)];p.style.left=Math.random()*100+"vw";p.style.setProperty("--drift",(Math.random()*180-90)+"px");p.style.animationDuration=(7+Math.random()*7)+"s";p.style.fontSize=(12+Math.random()*14)+"px";document.body.appendChild(p);setTimeout(()=>p.remove(),15000)}
+setInterval(makePetal,1100);
+for(let i=0;i<65;i++){let s=document.createElement("i");s.className="star";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";s.style.animationDelay=Math.random()*4+"s";$("sky").appendChild(s)}
+
+let audioCtx=null,oscillators=[],musicOn=false;
+function toggleMusic(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();if(musicOn){oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];musicOn=false;$("musicBtn").textContent="♫ Music: off";return}
+const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];let index=0;const play=()=>{if(!musicOn)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=notes[index++%notes.length];g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.12);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.1);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+1.2);setTimeout(play,850)};musicOn=true;$("musicBtn").textContent="♫ Music: on";play()}catch(e){toast("Audio is not available in this browser.")}}
+$("musicBtn").onclick=toggleMusic;
+let knocks=0,doorTimer;
+function knockDoor(){if($("door").classList.contains("open"))return;knocks++;$("knockText").textContent=knocks===1?"One lovely knock... one more, My Love.":"The magic is opening...";try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=95;g.gain.value=.08;o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.09);setTimeout(()=>c.close(),250)}catch(e){}if(knocks>=2){$("door").classList.add("open");clearTimeout(doorTimer);doorTimer=setTimeout(()=>showScreen("securityScreen"),1900)}}
+$("door").addEventListener("click",knockDoor);
+$("yesBtn").onclick=()=>{$("verifyActions").classList.add("hidden");$("verified").classList.remove("hidden");setTimeout(()=>$("toLetter").focus(),100)};
+$("maybeBtn").onclick=()=>toast("Hmm... I think we both know the answer is YES. Try again, beautiful!");
+$("toLetter").onclick=()=>showScreen("letterScreen");
+$("openLetter").onclick=()=>{$("letter").classList.add("open");$("openLetter").classList.add("hidden");$("letterNext").classList.remove("hidden")};
+$("toLanguages").onclick=()=>showScreen("languageScreen");const languages=[
+["English","I love you"],
+["Spanish","Te amo"],
+["French","Je t'aime"],
+["German","Ich liebe dich"],
+["Italian","Ti amo"],
+["Portuguese","Eu te amo"],
+["Dutch","Ik hou van jou"],
+["Afrikaans","Ek is lief vir jou"],
+["Swedish","Jag älskar dig"],
+["Norwegian","Jeg elsker deg"],
+["Danish","Jeg elsker dig"],
+["Icelandic","Ég elska þig"],
+["Finnish","Rakastan sinua"],
+["Estonian","Ma armastan sind"],
+["Latvian","Es tevi mīlu"],
+["Lithuanian","Aš tave myliu"],
+["Polish","Kocham cię"],
+["Czech","Miluji tě"],
+["Slovak","Ľúbim ťa"],
+["Hungarian","Szeretlek"],
+["Romanian","Te iubesc"],
+["Bulgarian","Обичам те"],
+["Greek","Σ' αγαπώ"],
+["Russian","Я тебя люблю"],
+["Ukrainian","Я тебе кохаю"],
+["Belarusian","Я цябе кахаю"],
+["Serbian","Волим те"],
+["Croatian","Volim te"],
+["Bosnian","Volim te"],
+["Slovenian","Ljubim te"],
+["Albanian","Të dua"],
+["Macedonian","Те сакам"],
+["Turkish","Seni seviyorum"],
+["Azerbaijani","Mən səni sevirəm"],
+["Armenian","Ես քեզ սիրում եմ"],
+["Georgian","მიყვარხარ"],
+["Arabic","أحبك"],
+["Hebrew","אני אוהב אותך"],
+["Persian","دوستت دارم"],
+["Urdu","میں تم سے محبت کرتا ہوں"],
+["Hindi","मैं तुमसे प्यार करता हूँ"],
+["Bengali","আমি তোমাকে ভালোবাসি"],
+["Punjabi","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"],
+["Gujarati","હું તને પ્રેમ કરું છું"],
+["Marathi","मी तुझ्यावर प्रेम करतो"],
+["Nepali","म तिमीलाई माया गर्छु"],
+["Sinhala","මම ඔයාට ආදරෙයි"],
+["Tamil","நான் உன்னை காதலிக்கிறேன்"],
+["Telugu","నేను నిన్ను ప్రేమిస్తున్నాను"],
+["Kannada","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"],
+["Malayalam","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"],
+["Odia","ମୁଁ ତୁମକୁ ଭଲ ପାଏ"],
+["Assamese","মই তোমাক ভাল পাওঁ"],
+["Chinese (Mandarin)","我爱你"],
+["Cantonese","我愛你"],
+["Japanese","愛してる"],
+["Korean","사랑해"],
+["Mongolian","Би чамд хайртай"],
+["Tibetan","ང་ཁྱེད་རང་ལ་དགའ།"],
+["Thai","ฉันรักคุณ"],
+["Lao","ຂ້ອຍຮັກເຈົ້າ"],
+["Khmer","ខ្ញុំស្រឡាញ់អ្នក"],
+["Vietnamese","Anh yêu em / Em yêu anh"],
+["Indonesian","Aku cinta kamu"],
+["Malay","Saya cintakan awak"],
+["Filipino","Mahal kita"],
+["Javanese","Aku tresna karo kowe"],
+["Burmese","မင်းကိုချစ်တယ်"],
+["Swahili","Nakupenda"],
+["Zulu","Ngiyakuthanda"],
+["Xhosa","Ndiyakuthanda"],
+["Yoruba","Mo nifẹ rẹ"],
+["Igbo","A hụrụ m gị n'anya"],
+["Hausa","Ina son ka/ki"],
+["Amharic","እወድሃለሁ"],
+["Somali","Waan ku jeclahay"],
+["Shona","Ndinokuda"],
+["Sesotho","Kea u rata"],
+["Malagasy","Tiako ianao"],
+["Kinyarwanda","Ndagukunda"],
+["Irish","Tá grá agam duit"],
+["Scottish Gaelic","Tha gaol agam ort"],
+["Welsh","Rwy'n dy garu di"],
+["Basque","Maite zaitut"],
+["Catalan","T'estimo"],
+["Galician","Quérote"],
+["Esperanto","Mi amas vin"],
+["Latin","Te amo"],
+["Haitian Creole","Mwen renmen ou"],
+["Hawaiian","Aloha au iā ʻoe"],
+["Māori","Aroha ahau ki a koe"],
+["Samoan","Ou te alofa ia te oe"],
+["Tongan","ʻOku ou ʻofa atu"],
+["Fijian","Au domoni iko"],
+["Quechua","Kuyayki"],
+["Guarani","Rohayhu"],
+["Nahuatl","Nimitztlazohtla"],
+["Yiddish","איך האָב דיך ליב"],
+["Luxembourgish","Ech hunn dech gär"],
+["Maltese","Inħobbok"],
+["Kurdish (Kurmanji)","Ez ji te hez dikim"],
+["Pashto","زه تا سره مینه لرم"],
+["Kazakh","Мен сені жақсы көремін"],
+["Uzbek","Men seni sevaman"]
+];
+
+let langIndex=0;
+
+function renderLang(){
+let [name,phrase]=languages[langIndex];
+$("translation").textContent=phrase;
+$("language").textContent=name;
+$("heartWords").textContent=langIndex===0?"I Love You":"♥";
+$("langCount").textContent=`${langIndex+1} / ${languages.length}`;
+$("translation").animate(
+[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],
+350
+);
+}
+
+$("langPrev").onclick=()=>{
+langIndex=(langIndex+languages.length-1)%languages.length;
+renderLang();
+};
+
+$("langNext").onclick=()=>{
+langIndex=(langIndex+1)%languages.length;
+renderLang();
+};
+
+renderLang();
+$("toQuestions").onclick=()=>showScreen("questionScreen");
+
+// PERSONAL QUESTIONS
+const questions=[
+"Are you happy with me?",
+"Your crush name?",
+"Is there something you have always wanted to tell me but never found the right words or opportunity to say?",
+"If three of your wishes could come true right now, what would they be?",
+"If you could give me one paragraph of advice, what would you say?",
+"What are some things you dislike about me? What do you think I should improve in myself?",
+"Is there anything else you want to tell me or share with me?"
+];
+
+const longQuestions=new Set([2,3,4,5,6]);
+let answers=Array(7).fill("");
+let qIndex=0;
+
+function renderQuestion(){
+let q=questions[qIndex];
+$("qNumber").textContent=`QUESTION ${qIndex+1} / 7`;
+$("qTitle").textContent=q;
+$("qProgress").style.width=((qIndex+1)/7*100)+"%";
+$("answerInput").value=answers[qIndex];
+$("answerInput").classList.toggle("long",longQuestions.has(qIndex));
+$("answerInput").placeholder=qIndex===1?"Your answer...":"Tell me what's in your heart...";
+$("qPrev").disabled=qIndex===0;
+$("qPrev").style.opacity=qIndex===0?".4":"1";
+$("qNext").textContent=qIndex===6?"Submit my answers ♥":"Next →";
+$("qStatus").textContent="";
+}
+
+$("answerInput").addEventListener("input",e=>{
+answers[qIndex]=e.target.value;
+});
+
+$("qPrev").onclick=()=>{
+answers[qIndex]=$("answerInput").value;
+if(qIndex>0){
+qIndex--;
+renderQuestion();
+}
+};
+
+$("qNext").onclick=async()=>{
+answers[qIndex]=$("answerInput").value;
+if(qIndex<6){
+qIndex++;
+renderQuestion();
+return;
+}
+await submitAnswers();
+};
+
+function getPending(){
+try{
+return JSON.parse(localStorage.getItem("ashu_pending_answers")||"[]");
+}catch(e){
+return [];
+}
+}
+
+function savePending(payload){
+let list=getPending();
+list.push(payload);
+localStorage.setItem("ashu_pending_answers",JSON.stringify(list));
+}
+
+async function submitAnswers(){
+const status=$("qStatus");
+
+if(answers.every(a=>!a.trim())){
+status.textContent="Write even a little something before sending, please. ♥";
+return;
+}
+
+const payload={
+access_code:ASHU_ACCESS_CODE,
+visitor_name:"Ashu",
+answers:questions.reduce((o,q,i)=>{
+o[`q${i+1}`]={question:q,answer:answers[i]};
+return o;
+},{})
+};
+
+$("qNext").disabled=true;
+$("qNext").textContent="Saving...";
+status.textContent="Sending your answers safely...";
+
+try{
+if(!supabaseClient)throw new Error("Supabase is not configured yet.");
+
+const {data,error}=await supabaseClient.functions.invoke(
+"submit-ashu-responses",
+{body:payload}
+);
+
+if(error)throw error;
+if(data&&data.error)throw new Error(data.error);
+
+status.textContent="";
+showCompletion();
+
+}catch(err){
+savePending(payload);
+
+status.textContent="Your answers are saved on this device for retry. Please check your connection or ask the site owner to verify the Supabase setup.";
+
+toast("Not sent yet — your answers are safely kept on this device.");
+
+$("qNext").disabled=false;
+$("qNext").textContent="Try sending again ♥";
+}
+}
+
+function showCompletion(){
+const card=document.querySelector(".question-card");
+
+card.innerHTML=`
+<div class="crown">💗</div>
+<h2 class="serif" style="font-size:36px">
+Thank you for sharing your heart with me.
+</h2>
+<p class="sub">
+Your words mean more than you know.
+Every honest thought is precious to me.
+</p>
+<button class="btn gold" id="afterQuestions">
+Let's have some fun →
+</button>
+`;
+
+$("afterQuestions").onclick=()=>showScreen("gamesScreen");
+}
+
+// CATCH THE HEARTS GAME
+$("startCatch").onclick=()=>{
+$("catchPanel").classList.remove("hidden");
+$("quizPanel").classList.add("hidden");
+$("meterPanel").classList.add("hidden");
+$("catchPanel").scrollIntoView({behavior:"smooth",block:"center"});
+};
+
+let catchTimer=null;
+let catchSpawn=null;
+let catchScore=0;
+let catchLeft=15;
+
+function startCatch(){
+clearInterval(catchTimer);
+clearInterval(catchSpawn);
+
+$("catchArea").innerHTML="";
+catchScore=0;
+catchLeft=15;
+
+$("catchScore").textContent=0;
+$("catchTime").textContent=15;
+
+const spawn=()=>{
+let h=document.createElement("button");
+h.className="catch-heart";
+h.type="button";
+h.textContent=["💗","💖","💕","❤️"][Math.floor(Math.random()*4)];
+h.style.left=Math.random()*85+"%";
+h.style.top="-35px";
+
+h.onclick=()=>{
+catchScore++;
+$("catchScore").textContent=catchScore;
+h.remove();
+};
+
+$("catchArea").appendChild(h);
+setTimeout(()=>h.remove(),3600);
+};
+
+spawn();
+catchSpawn=setInterval(spawn,520);
+
+catchTimer=setInterval(()=>{
+catchLeft--;
+$("catchTime").textContent=catchLeft;
+
+if(catchLeft<=0){
+clearInterval(catchTimer);
+clearInterval(catchSpawn);
+toast(`You caught ${catchScore} hearts! Each one is yours. ♥`);
+}
+},1000);
+}
+
+$("catchAgain").onclick=startCatch;
+
+// QUIZ GAME
+const quizItems=[
+{
+q:"What makes an ordinary day special?",
+a:["A little time with Ashu","A mountain of homework","A broken alarm"],
+correct:0
+},
+{
+q:"What is my favourite title for you?",
+a:["My Princess","The Queen of Emails","Captain Serious"],
+correct:0
+},
+{
+q:"What would I choose for a perfect evening?",
+a:["Making memories together","Counting ceiling tiles","Arguing with a toaster"],
+correct:0
+}
+];
+
+let quizIndex=0;
+let quizPoints=0;
+
+function renderQuiz(){
+
+if(quizIndex>=quizItems.length){
+$("quizContent").innerHTML=`
+<h3 class="serif">You got ${quizPoints} / ${quizItems.length}!</h3>
+<p>Whatever the score, you're still my favourite person. ♥</p>
+<button class="btn" id="quizRestart">Play again</button>
+`;
+
+$("quizRestart").onclick=()=>{
+quizIndex=0;
+quizPoints=0;
+renderQuiz();
+};
+return;
+}
+
+let q=quizItems[quizIndex];
+
+$("quizContent").innerHTML=`<p>${quizIndex+1}. ${q.q}</p>`+
+q.a.map((a,i)=>`
+<button class="quiz-option" data-choice="${i}">${a}</button>
+`).join("");
+
+$("quizContent").querySelectorAll("[data-choice]").forEach(b=>{
+b.onclick=()=>{
+if(Number(b.dataset.choice)===q.correct)quizPoints++;
+quizIndex++;
+renderQuiz();
+};
+});
+}
+
+$("startQuiz").onclick=()=>{
+$("quizPanel").classList.remove("hidden");
+$("catchPanel").classList.add("hidden");
+$("meterPanel").classList.add("hidden");
+quizIndex=0;
+quizPoints=0;
+renderQuiz();
+$("quizPanel").scrollIntoView({behavior:"smooth",block:"center"});
+};
+
+// LOVE METER GAME
+$("startMeter").onclick=()=>{
+$("meterPanel").classList.remove("hidden");
+$("catchPanel").classList.add("hidden");
+$("quizPanel").classList.add("hidden");
+$("meterPanel").scrollIntoView({behavior:"smooth",block:"center"});
+};
+
+$("measureLove").onclick=()=>{
+$("meterFill").style.width="100%";
+$("meterText").textContent="100% — and still growing! ♥";
+toast("A little scientific fact: the meter ran out of room.");
+};
+
+// FINAL SCENE AND REPLAY
+$("toEnding").onclick=()=>showScreen("endingScreen");
+
+$("replay").onclick=()=>{
+knocks=0;
+$("door").classList.remove("open");
+$("knockText").textContent="♡ Knock twice to enter. ♡";
+$("verifyActions").classList.remove("hidden");
+$("verified").classList.add("hidden");
+$("letter").classList.remove("open");
+$("openLetter").classList.remove("hidden");
+$("letterNext").classList.add("hidden");
+answers=Array(7).fill("");
+qIndex=0;
+showScreen("doorScreen");
+};
+
+// Retry saved answers when connection returns.
+window.addEventListener("online",async()=>{
+if(!supabaseClient)return;
+
+let pending=getPending();
+if(!pending.length)return;
+
+let remaining=[];
+
+for(const p of pending){
+try{
+const {data,error}=await supabaseClient.functions.invoke(
+"submit-ashu-responses",
+{body:p}
+);
+
+if(error||data?.error)remaining.push(p);
+
+}catch(e){
+remaining.push(p);
+}
+}
+
+localStorage.setItem("ashu_pending_answers",JSON.stringify(remaining));
+
+if(!remaining.length){
+toast("Your saved answers have now been sent. ♥");
+}
+});
+
+</script>
+</body>
+</html>
